@@ -1,0 +1,55 @@
+{
+  "dataset": {
+    "rows": 303,
+    "features": 13,
+    "feature_names": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "target": "target",
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.8033,
+      "precision": 0.7692,
+      "recall": 0.9091,
+      "f1_score": 0.8333,
+      "roc_auc": 0.869
+    },
+    "Random Forest": {
+      "accuracy": 0.8361,
+      "precision": 0.7805,
+      "recall": 0.9697,
+      "f1_score": 0.8649,
+      "roc_auc": 0.9156
+    },
+    "Artificial Neural Network (ANN)": {
+      "accuracy": 0.7869,
+      "precision": 0.75,
+      "recall": 0.9091,
+      "f1_score": 0.8219,
+      "roc_auc": 0.8918
+    },
+    "1D Convolutional Neural Network (1D-CNN)": {
+      "accuracy": 0.7213,
+      "precision": 0.6905,
+      "recall": 0.8788,
+      "f1_score": 0.7733,
+      "roc_auc": 0.8539
+    }
+  },
+  "note": "Metrics are from one stratified 80/20 hold-out split; results may vary with dataset/version. Educational demonstration only."
+}

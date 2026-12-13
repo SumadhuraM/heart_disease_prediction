@@ -33,7 +33,7 @@ from reportlab.platypus import Paragraph
 
 
 # ─────────────────────────────────────────────
-# Config and model loading  (UNCHANGED)
+# Config and model loading  
 # ─────────────────────────────────────────────
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -945,7 +945,7 @@ with st.sidebar:
     st.markdown(
         """
         <div class="brand-wrap">
-            <div class="brand-logo">🫀</div>
+            <div class="brand-logo"></div>
             <div>
                 <div class="brand-text-name">HeartCare</div>
                 <div class="brand-text-sub">Clinical Platform</div>

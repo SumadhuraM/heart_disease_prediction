@@ -198,5 +198,5 @@ HeartCare is an academic and research demonstration application. It is not a cer
 ---
 
 <div align="center">
-<b> HeartCare</b> · Heart Disease Prediction Platform · Academic / Research Use Only
+<b> HeartCare</b> · Heart Disease Prediction Platform 
 </div>

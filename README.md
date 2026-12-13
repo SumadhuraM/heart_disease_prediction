@@ -82,12 +82,12 @@ Heart-Disease-Prediction-main/
 
 The project trains four models using `train_models.py`:
 
-| Model | Type | Used by HeartCare |
+| Model | Type | Accuracy |
 |---|---|---|
-| Random Forest | Machine Learning | ✅ Yes |
-| Logistic Regression | Machine Learning | — |
-| Artificial Neural Network (ANN) | Deep Learning | — |
-| 1D Convolutional Neural Network | Deep Learning (experimental) | — |
+| Random Forest | Machine Learning | 83.61% |
+| Logistic Regression | Machine Learning | 80.33% |
+| Artificial Neural Network (ANN) | Deep Learning | 78.69% |
+| 1D Convolutional Neural Network | Deep Learning | 72.13% |
 
 HeartCare uses the **Random Forest** model exclusively. The other models are trained and evaluated for academic comparison.
 

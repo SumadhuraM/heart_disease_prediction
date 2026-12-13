@@ -1,60 +1,202 @@
-# Heart Disease Prediction using Machine Learning and Deep Learning
+<div align="center">
 
-An academic binary-classification project using the `heart.csv` dataset and a Streamlit interface. The project is organized around exactly four selected models:
+#  HeartCare
+### Heart Disease Prediction Platform
+
+A professional clinical assessment interface for structured heart disease prediction, built with Streamlit and a trained Random Forest classifier.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.32%2B-red?style=flat-square&logo=streamlit)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange?style=flat-square&logo=scikit-learn)
+![License](https://img.shields.io/badge/License-Academic-lightgrey?style=flat-square)
+
+</div>
+
+---
+
+## Overview
+
+HeartCare is a structured clinical assessment platform that enables healthcare professionals to enter patient parameters, generate a heart disease prediction, and download a formatted PDF report. The application is built around a trained Random Forest classifier and a clean, modern Streamlit interface.
+
+The prediction model was trained on the UCI Heart Disease dataset (303 records, 13 clinical features) using a stratified 80/20 train-test split.
+
+> **Important:** HeartCare is not a certified medical device. It has not been clinically validated and must not be used for diagnosis, triage, or treatment decisions. It is intended for academic and research demonstration purposes only.
+
+---
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **Structured Assessment Form** | 13-parameter patient assessment form organised into logical clinical sections |
+| **Heart Disease Prediction** | Automated prediction with an associated probability score using a trained Random Forest model |
+| **Case Review** | Displays the prediction result and all 13 submitted patient parameters in a clean layout |
+| **PDF Report** | Downloadable, professionally formatted assessment report containing the prediction result and patient parameters |
+| **Auto Case Reference** | Assessments are automatically assigned a reference — CASE-001, CASE-002, and so on |
+
+---
+
+## Assessment Workflow
+
+```
+Dashboard  →  New Assessment  →  Generate Prediction  →  Case Review  →  Download PDF
+```
+
+1. The application launches directly on the **Dashboard**
+2. Click **Start New Assessment** to open the assessment form
+3. Enter the patient's 13 clinical parameters accurately
+4. Tick the confirmation checkbox and click **Generate Prediction**
+5. The app navigates automatically to **Case Review**
+6. Review the prediction result and submitted parameters
+7. Download the **PDF report** for documentation
+
+---
+
+## Project Structure
+
+```
+Heart-Disease-Prediction-main/
+│
+├── heartcare_clinician_review_app.py   ← Main HeartCare application
+│
+├── models/
+│   ├── random_forest.joblib            ← Trained Random Forest classifier (used by HeartCare)
+│   ├── feature_columns.joblib          ← Feature column order for prediction input
+│   ├── logistic_regression.joblib      ← Logistic Regression model
+│   ├── ann.keras                       ← Artificial Neural Network model
+│   ├── cnn_1d.keras                    ← 1D Convolutional Neural Network model
+│   ├── dl_scaler.joblib                ← Scaler for deep learning models
+│   ├── dl_imputer.joblib               ← Imputer for deep learning models
+│   └── evaluation_metrics.json        ← Hold-out evaluation metrics for all four models
+│
+├── train_models.py                     ← Trains and saves all four models
+├── heart.csv                           ← UCI Heart Disease dataset (303 rows, 13 features)
+├── requirements.txt                    ← Python dependencies
+├── Heart_disease_prediction.ipynb      ← Original reference notebook
+└── app.py                              ← Alternative multi-model Streamlit app
+```
+
+---
 
 ## Models
 
-**Machine Learning**
-1. Logistic Regression
-2. Random Forest
+The project trains four models using `train_models.py`:
 
-**Deep Learning**
-3. Artificial Neural Network (ANN)
-4. 1D Convolutional Neural Network (1D-CNN)
+| Model | Type | Used by HeartCare |
+|---|---|---|
+| Random Forest | Machine Learning | ✅ Yes |
+| Logistic Regression | Machine Learning | — |
+| Artificial Neural Network (ANN) | Deep Learning | — |
+| 1D Convolutional Neural Network | Deep Learning (experimental) | — |
 
-The 1D-CNN is included as an experimental deep-learning model for the 13-feature tabular input. Compare its hold-out performance with the other models rather than assuming it will perform better.
+HeartCare uses the **Random Forest** model exclusively. The other models are trained and evaluated for academic comparison.
 
-## Project contents
+---
 
-- `heart.csv` — dataset (303 rows, 13 input features and `target` label)
-- `train_models.py` — trains all four models and saves their artifacts and evaluation metrics
-- `app.py` — Streamlit app; lets the user choose one of the four trained models
-- `models/` — generated model files, scaler/imputer and evaluation report (created after training)
-- `Heart_disease_prediction.ipynb` — original notebook supplied with the source repository (kept as reference; the updated app and training script use only the four selected models)
-- `heart_disease_model.pkl`, `model_columns.pkl` — original Random Forest app artifacts retained for reference; the updated app uses the new `models/` folder
+## Dataset
 
-## Setup (Windows)
+| Property | Value |
+|---|---|
+| Source | UCI Heart Disease Dataset |
+| File | `heart.csv` |
+| Records | 303 |
+| Input Features | 13 |
+| Target | Binary — `0` (no disease), `1` (disease present) |
+| Train/Test Split | Stratified 80/20, `random_state=42` |
 
-Use Python 3.10 or 3.11 in a virtual environment. TensorFlow compatibility depends on your Python version and operating system.
+**Features:** `age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`
+
+---
+
+## Setup
+
+### Requirements
+
+- Python 3.10 or 3.11
+- A virtual environment is strongly recommended
+
+### Installation
 
 ```bash
-py -3.11 -m venv .venv
-.venv\Scripts\activate
+# 1. Create and activate a virtual environment
+py -3.11 -m venv venv
+venv\Scripts\Activate.ps1        # Windows PowerShell
+# source venv/bin/activate        # macOS / Linux
+
+# 2. Upgrade pip and install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+pip install reportlab
 ```
 
-## Train the four models
+### Train the Models
 
-Run this once from the project folder:
+Run once from the project folder to generate all model artifacts in `models/`:
 
 ```bash
 python train_models.py
 ```
 
-The script uses a stratified 80/20 train-test split with `random_state=42`. It saves the trained models and a JSON evaluation report in `models/`. All metrics shown in the app come from this held-out test split. Do not compare these results with metrics generated using a different split as if they were directly equivalent.
+---
 
-## Run the application
+## Running the Application
 
 ```bash
-streamlit run app.py
+streamlit run heartcare_clinician_review_app.py
 ```
 
-Choose a model in the sidebar, enter the 13 patient parameters and submit the form. The application displays the model's binary output and positive-class probability.
+The application opens at `http://localhost:8501` and launches directly on the Dashboard.
 
-## Important notes
+---
 
-- The dataset contains 303 records and 13 predictors. `target` is the binary label (0 or 1).
-- The four models are trained by `train_models.py`; the generated model artifacts are not included in the source ZIP because they depend on the local TensorFlow/Python environment. Run the training command after installing requirements.
-- A 1D-CNN on tabular clinical data is an experimental comparison, not automatically an appropriate or superior architecture. Discuss its limitations honestly.
-- The dataset and model are for academic learning only. The app is not a medical device, has not been clinically validated, and must not be used for diagnosis or treatment decisions.
+## Verified Test Inputs
+
+Use these to confirm the application and model are working correctly end-to-end.
+
+### Sample 1 — Expected Result: 🔴 Positive Indicator
+
+| Parameter | Value |
+|---|---|
+| Age | 52 |
+| Biological Sex | Male |
+| Chest Pain Type | Non-Anginal Pain |
+| Resting Blood Pressure | 138 mm Hg |
+| Serum Cholesterol | 223 mg/dL |
+| Fasting Blood Sugar > 120 mg/dL | No |
+| Resting ECG | ST-T Wave Abnormality |
+| Max Heart Rate Achieved | 169 |
+| Exercise-Induced Angina | No |
+| ST Depression (Oldpeak) | 0.0 |
+| Peak Exercise ST Segment Slope | Downsloping |
+| Number of Major Vessels | 4 |
+| Thalassemia Result | Fixed Defect |
+
+### Sample 2 — Expected Result: 🟢 No Positive Indicator
+
+| Parameter | Value |
+|---|---|
+| Age | 67 |
+| Biological Sex | Male |
+| Chest Pain Type | Asymptomatic |
+| Resting Blood Pressure | 160 mm Hg |
+| Serum Cholesterol | 286 mg/dL |
+| Fasting Blood Sugar > 120 mg/dL | No |
+| Resting ECG | Left Ventricular Hypertrophy |
+| Max Heart Rate Achieved | 108 |
+| Exercise-Induced Angina | Yes |
+| ST Depression (Oldpeak) | 1.5 |
+| Peak Exercise ST Segment Slope | Flat |
+| Number of Major Vessels | 3 |
+| Thalassemia Result | Normal |
+
+---
+
+## Disclaimer
+
+HeartCare is an academic and research demonstration application. It is not a certified medical device, has not been validated in a clinical setting, and must not be used to diagnose, triage, or inform treatment decisions for real patients. Use synthetic or appropriately de-identified data for all demonstrations and testing.
+
+---
+
+<div align="center">
+<b> HeartCare</b> · Heart Disease Prediction Platform · Academic / Research Use Only
+</div>
